@@ -1,0 +1,139 @@
+---
+title: "Inicio"
+bread-crumbs: false
+---
+
+## **Souvenirs Artesanales**
+
+**Venta de productos artesanales** elaborados con amor y dedicación por los pobladores locales.
+Apoyamos a los pequeños emprendedores y a la economía local al ofrecerte **detalles únicos y personalizados** para cada ocasión.
+
+Nuestros productos están hechos a mano por manos expertas, cada uno con una historia y tradición que lo hace especial. En *Souvenirs Satipo*, no solo adquieres un producto, sino que también contribuyes al crecimiento de los emprendedores locales.
+
+**- Pulseras y collares:** Diseños únicos, creados con materiales autóctonos.  
+**- Pedrería y tallados:** Artículos elaborados con técnicas ancestrales, perfectos para cualquier ocasión.  
+**- Arte textil y accesorios tradicionales:** Productos auténticos que representan nuestras raíces culturales.  
+**- Productos personalizados:** Crea un recuerdo único para ti o para regalar, adaptado a tu estilo y necesidades.    
+
+## **¿Por qué elegirnos?**
+
+Al elegir *Souvenirs Satipo*, no solo adquieres un producto, sino que apoyas el trabajo y esfuerzo de pequeños emprendedores locales. Cada pieza es una muestra de creatividad, tradición y compromiso con nuestra gente.
+
+[🛍️️ **Revisa nuestro catálogo**](catalogo.qmd){.btn .btn-primary .me-2}
+[🎨 **Personaliza tu producto**](personalizados.qmd){.btn .btn-outline-secondary}
+
+---
+
+## **Proyectos destacados**
+
+```{=html}
+<section class="hero-slider" aria-label="Proyectos destacados">
+  <button class="hs-nav hs-prev" type="button" aria-label="Anterior">‹</button>
+
+  <div class="hs-track" id="hs-track">
+    <article class="hs-slide">
+      <img src="images/inicio/pulsera.png" alt="Pulsera artesanale" loading="lazy">
+      <div class="hs-overlay">
+        <div class="hs-title">Pulseras artesanales</div>
+        <div class="hs-sub">Hecha a mano • Diseños exclusivos</div>
+      </div>
+    </article>
+
+    <article class="hs-slide">
+      <img src="images/inicio/collar.png" alt="Collar artesanal" loading="lazy">
+      <div class="hs-overlay">
+        <div class="hs-title">Collares</div>
+        <div class="hs-sub">Personaliza tu estilo • Calidad garantizada</div>
+      </div>
+    </article>
+
+    <article class="hs-slide">
+      <img src="images/inicio/arte-textil.png" alt="Arte textil" loading="lazy">
+      <div class="hs-overlay">
+        <div class="hs-title">Arte textil</div>
+        <div class="hs-sub">Tejidos tradicionales • Hechos a mano</div>
+      </div>
+    </article>
+
+    <article class="hs-slide">
+      <img src="images/inicio/producto-personalizado.png" alt="Producto personalizado" loading="lazy">
+      <div class="hs-overlay">
+        <div class="hs-title">Personaliza tu producto</div>
+        <div class="hs-sub">Crea algo único para ti</div>
+      </div>
+    </article>
+  </div>
+
+  <button class="hs-nav hs-next" type="button" aria-label="Siguiente">›</button>
+  <div class="hs-dots" id="hs-dots" aria-label="Indicadores"></div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const track = document.getElementById("hs-track");
+  if (!track) return;
+
+  const prev  = document.querySelector(".hs-prev");
+  const next  = document.querySelector(".hs-next");
+  const dotsC = document.getElementById("hs-dots");
+  const slides = Array.from(track.querySelectorAll(".hs-slide"));
+
+  let index = 0;
+  let rafId = null;
+
+  function goTo(i, smooth = true) {
+    index = (i + slides.length) % slides.length;
+    const left = slides[index].offsetLeft;
+    track.scrollTo({ left, behavior: smooth ? "smooth" : "auto" });
+    updateDots();
+  }
+
+  function updateDots() {
+    if (!dotsC) return;
+    dotsC.querySelectorAll("button").forEach((b, i) => {
+      b.setAttribute("aria-current", i === index ? "true" : "false");
+    });
+  }
+
+  // Dots
+  if (dotsC) {
+    dotsC.innerHTML = slides.map((_, i) =>
+      `<button type="button" class="hs-dot" aria-label="Ir al slide ${i+1}" aria-current="${i===0}"></button>`
+    ).join("");
+
+    dotsC.querySelectorAll("button").forEach((b, i) => {
+      b.addEventListener("click", () => goTo(i));
+    });
+  }
+
+  // Flechas
+  prev?.addEventListener("click", () => goTo(index - 1));
+  next?.addEventListener("click", () => goTo(index + 1));
+
+  // Cuando haces scroll con mouse/touch, detectar slide visible y actualizar dots
+  function onScroll() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(() => {
+      const x = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, bestDist = Infinity;
+
+      slides.forEach((s, i) => {
+        const mid = s.offsetLeft + s.clientWidth / 2;
+        const d = Math.abs(mid - x);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+
+      index = best;
+      updateDots();
+    });
+  }
+  track.addEventListener("scroll", onScroll, { passive: true });
+
+  // Recalcular al cambiar tamaño
+  window.addEventListener("resize", () => goTo(index, false));
+
+  // Init
+  goTo(0, false);
+});
+</script>
+```

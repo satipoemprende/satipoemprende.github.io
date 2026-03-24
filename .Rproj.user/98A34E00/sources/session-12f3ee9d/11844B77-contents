@@ -1,0 +1,50 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "AlumiGlass"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Inicio
+      - href: servicios.qmd
+        text: Servicios
+      - href: proyectos.qmd
+        text: Proyectos
+      - href: contacto.qmd
+        text: Contacto
+    right:
+      - text: "Cotizar"
+        href: contacto.qmd
+
+      # ✅ ÚNICO toggle oficial de Quarto (NO pongas otro)
+      - icon: circle-half
+        href: "#"
+        aria-label: Cambiar tema
+        id: quarto-color-scheme-toggle
+
+  page-footer:
+    border: true
+    center:
+      - icon: facebook
+        href: https://facebook.com/TU_USUARIO
+        aria-label: Facebook
+      - icon: instagram
+        href: https://instagram.com/TU_USUARIO
+        aria-label: Instagram
+      - icon: tiktok
+        href: https://tiktok.com/@TU_USUARIO
+        aria-label: TikTok
+    right: "© Copyright 2026"
+
+format:
+  html:
+    theme:
+      light: lux
+      dark: darkly
+    css: styles.css
+    # ✅ esto habilita el cambio de esquema y guarda preferencia
+    color-scheme: true
+
+

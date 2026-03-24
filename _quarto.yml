@@ -1,0 +1,56 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "*.qmd"
+
+website:
+  bread-crumbs: false
+  title: "Satipo emprende"
+  navbar:
+    right:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Catálogo"
+        menu:
+          - text: "Pulseras"
+            href: pulseras.qmd
+          - text: "Collares"
+            href: collares.qmd
+          - text: "Pedrería"
+            href: pedreria.qmd
+          - text: "Tallados"
+            href: tallados.qmd
+          - text: "Arte textil"
+            href: artetextil.qmd
+            
+      - text: "Personalizados"
+        href: personalizados.qmd
+      - text: "Galería"
+        href: galeria.qmd
+      - text: "Contacto"
+        href: contacto.qmd
+
+  page-footer:
+    border: true
+    center:
+      - icon: facebook
+        href: https://facebook.com/TU_USUARIO
+        aria-label: Facebook
+      - icon: instagram
+        href: https://instagram.com/TU_USUARIO
+        aria-label: Instagram
+      - icon: tiktok
+        href: https://tiktok.com/@TU_USUARIO
+        aria-label: TikTok
+    right: "© Copyright 2026"
+
+format:
+  html:
+    theme: 
+      light: pulse
+      dark: darkly
+    css: styles.css
+    toc: true
+      
+editor: visual

@@ -7,6 +7,7 @@ project:
 website:
   bread-crumbs: false
   title: "Satipo emprende"
+  site-url: https://satipoemprende.github.io/
   navbar:
     right:
       - text: "Inicio"
